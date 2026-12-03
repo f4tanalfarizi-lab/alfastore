@@ -17,7 +17,7 @@ Future<void> main() async {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      initialRoute: Routes.login,
+      initialRoute: Routes.home,
       getPages: AppPages.routes,
     ),
   );
