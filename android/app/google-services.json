@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "605434873765",
+    "project_id": "kicksstore-smk-fatan",
+    "storage_bucket": "kicksstore-smk-fatan.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:605434873765:android:9a46996560e79f6a25ca4c",
+        "android_client_info": {
+          "package_name": "com.ecommerce.e_commerce"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAKyFyJsP5jaoqq0uvBujfimpbwft00Auo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:605434873765:android:3af699fc06022b0725ca4c",
+        "android_client_info": {
+          "package_name": "com.fatan.alfastore"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAKyFyJsP5jaoqq0uvBujfimpbwft00Auo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
