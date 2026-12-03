@@ -16,9 +16,9 @@ class HomeView extends GetView<HomeController> {
         title: const Text('Alfastore', style: TextStyle(fontWeight: FontWeight.w800)),
         actions: [
           IconButton(
-            tooltip: 'Akun',
-            icon: const Icon(Icons.account_circle_outlined),
-            onPressed: () => Get.toNamed(Routes.login),
+            tooltip: 'Koleksi Saya',
+            icon: const Icon(Icons.bookmarks_outlined),
+            onPressed: () => Get.toNamed(Routes.saved),
           ),
         ],
       ),
