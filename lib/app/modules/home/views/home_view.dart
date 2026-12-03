@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer/shimmer.dart';
 
+import '../../../core/services/theme_service.dart';
 import '../../../data/models/game_model.dart';
 import '../../../routes/app_pages.dart';
 import '../controllers/home_controller.dart';
@@ -15,6 +16,17 @@ class HomeView extends GetView<HomeController> {
       appBar: AppBar(
         title: const Text('Alfastore', style: TextStyle(fontWeight: FontWeight.w800)),
         actions: [
+          Obx(
+            () => IconButton(
+              tooltip: 'Ganti Tema',
+              icon: Icon(
+                Get.find<ThemeService>().isDark.value
+                    ? Icons.light_mode_rounded
+                    : Icons.dark_mode_rounded,
+              ),
+              onPressed: Get.find<ThemeService>().toggle,
+            ),
+          ),
           IconButton(
             tooltip: 'Koleksi Saya',
             icon: const Icon(Icons.bookmarks_outlined),
@@ -42,6 +54,24 @@ class HomeView extends GetView<HomeController> {
                 ),
               ),
             ),
+          ),
+          SizedBox(
+            height: 44,
+            child: Obx(() {
+              final genres = controller.genres;
+              final selected = controller.selectedGenre.value;
+              return ListView.separated(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                itemCount: genres.length,
+                separatorBuilder: (context, index) => const SizedBox(width: 8),
+                itemBuilder: (context, index) => ChoiceChip(
+                  label: Text(genres[index]),
+                  selected: selected == genres[index],
+                  onSelected: (_) => controller.selectedGenre.value = genres[index],
+                ),
+              );
+            }),
           ),
           Expanded(
             child: RefreshIndicator(

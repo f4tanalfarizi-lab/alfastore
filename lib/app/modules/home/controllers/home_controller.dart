@@ -12,18 +12,29 @@ class HomeController extends GetxController {
 
   final games = <GameModel>[].obs;
   final query = ''.obs;
+  final selectedGenre = 'Semua'.obs;
   final isLoading = false.obs;
   final errorMessage = ''.obs;
   final searchController = TextEditingController();
 
   List<GameModel> get filteredGames {
     final keyword = query.value.trim().toLowerCase();
-    return games.where((game) => game.title.toLowerCase().contains(keyword)).toList();
+    final genre = selectedGenre.value;
+    return games.where((game) {
+      final matchGenre = genre == 'Semua' || game.genre == genre;
+      return matchGenre && game.title.toLowerCase().contains(keyword);
+    }).toList();
+  }
+
+  List<String> get genres {
+    final names = games.map((game) => game.genre).toSet().toList()..sort();
+    return ['Semua', ...names];
   }
 
   @override
   void onInit() {
     super.onInit();
+    games.assignAll(_repository.cachedGames());
     fetchGames();
   }
 
@@ -35,6 +46,14 @@ class HomeController extends GetxController {
         games.assignAll(data);
       case Failure(message: final message):
         errorMessage.value = message;
+        if (games.isNotEmpty) {
+          Get.snackbar(
+            'Mode Offline',
+            'Menampilkan data yang tersimpan di perangkat.',
+            snackPosition: SnackPosition.BOTTOM,
+            margin: const EdgeInsets.all(16),
+          );
+        }
     }
     isLoading.value = false;
   }

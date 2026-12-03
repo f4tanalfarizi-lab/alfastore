@@ -1,11 +1,24 @@
+import 'package:hive_ce/hive.dart';
+
+part 'game_model.g.dart';
+
+@HiveType(typeId: 0)
 class GameModel {
+  @HiveField(0)
   final int id;
+  @HiveField(1)
   final String title;
+  @HiveField(2)
   final String thumbnail;
+  @HiveField(3)
   final String shortDescription;
+  @HiveField(4)
   final String genre;
+  @HiveField(5)
   final String platform;
+  @HiveField(6)
   final String publisher;
+  @HiveField(7)
   final String releaseDate;
 
   const GameModel({
